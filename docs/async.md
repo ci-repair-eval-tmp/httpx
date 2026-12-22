@@ -123,7 +123,8 @@ For instance:
 
 ```pycon
 >>> import httpx
->>> transport = httpx.AsyncHTTPTransport(retries=1)
+>>> network_options = httpx.NetworkOptions(connection_retries=1)
+>>> transport = httpx.AsyncHTTPTransport(network_options=network_options)
 >>> async with httpx.AsyncClient(transport=transport) as client:
 >>>     ...
 ```

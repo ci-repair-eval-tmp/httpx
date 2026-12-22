@@ -1004,7 +1004,8 @@ class directly, and pass it to the client instance. One example is the
 
 ```pycon
 >>> import httpx
->>> transport = httpx.HTTPTransport(local_address="0.0.0.0")
+>>> network_options = httpx.NetworkOptions(local_address="0.0.0.0")
+>>> transport = httpx.HTTPTransport(network_options=network_options)
 >>> client = httpx.Client(transport=transport)
 ```
 
@@ -1012,7 +1013,8 @@ Connection retries are also available via this interface. Requests will be retri
 
 ```pycon
 >>> import httpx
->>> transport = httpx.HTTPTransport(retries=1)
+>>> network_options = httpx.NetworkOptions(connection_retries=1)
+>>> transport = httpx.HTTPTransport(network_options=network_options)
 >>> client = httpx.Client(transport=transport)
 ```
 
@@ -1022,7 +1024,8 @@ connecting via a Unix Domain Socket that is only available via this low-level AP
 ```pycon
 >>> import httpx
 >>> # Connect to the Docker API via a Unix Socket.
->>> transport = httpx.HTTPTransport(uds="/var/run/docker.sock")
+>>> network_options = httpx.NetworkOptions(uds="/var/run/docker.sock")
+>>> transport = httpx.HTTPTransport(network_options=network_options)
 >>> client = httpx.Client(transport=transport)
 >>> response = client.get("http://docker/info")
 >>> response.json()

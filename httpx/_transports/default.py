@@ -1,11 +1,9 @@
 """
 Custom transports, with nicely configured defaults.
 
-The following additional keyword arguments are currently supported by httpcore...
+The following additional network configuration is currently supported by httpcore...
 
-* uds: str
-* local_address: str
-* retries: int
+* network_options: NetworkOptions
 
 Example usages...
 
@@ -16,11 +14,13 @@ mounts = {
 }
 
 # Using advanced httpcore configuration, with connection retries.
-transport = httpx.HTTPTransport(retries=1)
+network_options = httpx.NetworkOptions(connection_retries=1)
+transport = httpx.HTTPTransport(network_options=network_options)
 client = httpx.Client(transport=transport)
 
 # Using advanced httpcore configuration, with unix domain sockets.
-transport = httpx.HTTPTransport(uds="socket.uds")
+network_options = httpx.NetworkOptions(uds="socket.uds")
+transport = httpx.HTTPTransport(network_options=network_options)
 client = httpx.Client(transport=transport)
 """
 import contextlib
@@ -32,9 +32,9 @@ import httpcore
 from .._config import (
     DEFAULT_LIMITS,
     DEFAULT_NETWORK_OPTIONS,
-    Proxy,
     Limits,
     NetworkOptions,
+    Proxy,
     create_ssl_context,
 )
 from .._exceptions import (
@@ -162,9 +162,6 @@ class HTTPTransport(BaseTransport):
                 keepalive_expiry=limits.keepalive_expiry,
                 http1=http1,
                 http2=http2,
-                uds=network_options.uds,
-                local_address=network_options.local_address,
-                retries=network_options.connection_retries,
                 socket_options=network_options.socket_options,
             )
         elif proxy.url.scheme == "socks5":
@@ -302,9 +299,6 @@ class AsyncHTTPTransport(AsyncBaseTransport):
                 keepalive_expiry=limits.keepalive_expiry,
                 http1=http1,
                 http2=http2,
-                uds=network_options.uds,
-                local_address=network_options.local_address,
-                retries=network_options.connection_retries,
                 socket_options=network_options.socket_options,
             )
         elif proxy.url.scheme == "socks5":
