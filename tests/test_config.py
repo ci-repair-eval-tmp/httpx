@@ -11,6 +11,7 @@ def test_load_ssl_config():
     context = httpx.SSLContext()
     assert context.verify_mode == ssl.VerifyMode.CERT_REQUIRED
     assert context.check_hostname is True
+    assert repr(context) == "<SSLContext [verify=True]>"
 
 
 def test_load_ssl_config_verify_non_existing_path():
@@ -66,6 +67,7 @@ def test_load_ssl_config_no_verify():
     context = httpx.SSLContext(verify=False)
     assert context.verify_mode == ssl.VerifyMode.CERT_NONE
     assert context.check_hostname is False
+    assert repr(context) == "<SSLContext [verify=False]>"
 
 
 def test_SSLContext_with_get_request(server, cert_pem_file):
