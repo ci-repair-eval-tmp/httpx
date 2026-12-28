@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+
+* Add `persistent_cookies` argument to `Client` and `AsyncClient`, allowing cookie persistence to be disabled. Cookie persistence remains enabled by default, matching previous behaviour.
+
 ### Changed
 
 * The `proxies` argument is now deprecated. You should use the `proxy` argument instead, or use `mounts=` for more complex configurations. (#2879)
