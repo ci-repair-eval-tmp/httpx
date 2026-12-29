@@ -68,6 +68,12 @@ def test_load_ssl_config_no_verify():
     assert context.check_hostname is False
 
 
+@pytest.mark.parametrize("verify", [True, False])
+def test_SSLContext_repr(verify):
+    context = httpx.SSLContext(verify=verify)
+    assert repr(context) == f"<SSLContext [verify={verify}]>"
+
+
 def test_SSLContext_with_get_request(server, cert_pem_file):
     context = httpx.SSLContext(verify=cert_pem_file)
     response = httpx.get(server.url, ssl_context=context)
