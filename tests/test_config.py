@@ -74,6 +74,12 @@ def test_SSLContext_with_get_request(server, cert_pem_file):
     assert response.status_code == 200
 
 
+@pytest.mark.parametrize("verify", [True, False])
+def test_SSLContext_repr(verify):
+    context = httpx.SSLContext(verify=verify)
+    assert repr(context) == f"<SSLContext [verify={verify}]>"
+
+
 def test_limits_repr():
     limits = httpx.Limits(max_connections=100)
     expected = (
