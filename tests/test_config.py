@@ -13,6 +13,11 @@ def test_load_ssl_config():
     assert context.check_hostname is True
 
 
+def test_load_ssl_config_repr():
+    assert repr(httpx.SSLContext()) == "<SSLContext [verify=True]>"
+    assert repr(httpx.SSLContext(verify=False)) == "<SSLContext [verify=False]>"
+
+
 def test_load_ssl_config_verify_non_existing_path():
     with pytest.raises(IOError):
         httpx.SSLContext(verify="/path/to/nowhere")
